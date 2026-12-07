@@ -1,4 +1,4 @@
-const cacheName = 'piecework-offline-v4';
+const cacheName = 'piecework-offline-v5';
 const assets = ['index.html', 'style.css', 'app.js', 'table.js', 'geometry.js', 'images.js',
   'art/coast.webp', 'art/garden.webp', 'art/market.webp'];
 const urls = assets.map(asset => new URL(asset, self.registration.scope).href);

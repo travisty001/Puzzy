@@ -617,6 +617,6 @@ try {
 
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js').catch(error => {
-    console.warn('Piecework offline cache could not be enabled.', error);
+    console.warn('Puzzy offline cache could not be enabled.', error);
   });
 }
