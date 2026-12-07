@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#182621">
+  <meta name="description" content="An intricate jigsaw puzzle on a 3D tabletop.">
+  <title>Piecework — The puzzle table</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="mark" aria-hidden="true">✥</span> Piecework</div>
+    <div class="game-title"><strong id="title">The puzzle table</strong><span id="subtitle">Preparing the table</span></div>
+    <div class="top-actions"><button id="settings">⚙ <span>Settings</span></button><button id="new" class="gold">New puzzle</button></div>
+  </header>
+  <main>
+    <section class="table" aria-label="Puzzle table">
+      <canvas id="table" tabindex="0" aria-label="Jigsaw table. Drag pieces to move them. Press R to rotate the selected piece."></canvas>
+      <div class="view-bar">
+        <button id="minus" aria-label="Zoom out">−</button><button id="fit" title="Fit the table">Fit</button><button id="plus" aria-label="Zoom in">+</button>
+        <button id="tilt" aria-pressed="true" title="Toggle angled view">3D</button>
+        <button id="pan" aria-pressed="false" title="Drag the table to pan">Pan</button>
+      </div>
+      <div id="toast" role="status" hidden></div>
+      <div id="loading" role="status">Laying out the pieces…</div>
+      <div id="completion" hidden><div class="mark">✥</div><h1>Puzzle complete</h1><p id="complete-summary"></p><button id="continue" class="gold">Admire the puzzle</button></div>
+    </section>
+    <aside class="rail">
+      <div class="rail-head"><h2>At the table</h2><button id="close-rail" aria-label="Close tools">×</button></div>
+      <button class="reference" id="reference" aria-label="Enlarge reference image"><img id="reference-img" alt="Completed puzzle reference"><span>View reference</span></button>
+      <div class="progress"><div><strong id="count">0 / 250</strong><span id="percent">0%</span></div><progress id="progress" value="0" max="250"></progress><div class="meta"><span>Pieces placed</span><time id="clock">0:00</time></div></div>
+      <div class="tools">
+        <button id="loupe" aria-pressed="true">Hover magnifier</button>
+        <button id="sort-color" disabled>Sort by color</button>
+        <button id="edges" aria-pressed="false">Edge pieces only</button>
+        <button id="guide" aria-pressed="false">Image on board</button>
+        <button id="rotate">Rotate piece</button>
+        <button id="hint">Show hint</button>
+      </div>
+      <p class="controls">Drag to move. Right-click or press <kbd>R</kbd> to rotate. Scroll to zoom. Hold <kbd>Space</kbd> and drag to pan.</p>
+    </aside>
+    <button id="open-rail" aria-expanded="false">Table tools</button>
+  </main>
+  <dialog id="setup">
+    <form id="setup-form">
+      <div class="dialog-head"><div><h1>Set the table</h1><p>Choose an image and a piece count.</p></div><button type="button" class="close" data-close aria-label="Close">×</button></div>
+      <div class="gallery" id="gallery"></div>
+      <label class="upload">Use your own photo<input id="upload" type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/gif,image/bmp"><small id="filename">Choose a local image</small></label>
+      <div class="options"><label>Pieces<select id="size"><option value="250">250 pieces</option><option value="360">360 pieces</option><option value="500">500 pieces</option><option value="750">750 pieces</option></select></label><label class="check"><input type="checkbox" id="rotation"> Scatter pieces at random angles</label></div>
+      <p id="setup-error" role="alert" hidden></p>
+      <button id="start" class="gold" type="submit">Start puzzle</button>
+    </form>
+  </dialog>
+  <dialog id="preferences">
+    <form method="dialog">
+      <div class="dialog-head"><h1>Table settings</h1><button class="close" aria-label="Close">×</button></div>
+      <label class="check"><input id="hints-enabled" type="checkbox" checked> Enable hints</label>
+      <label>Automatic hint after inactivity<select id="hint-delay"><option value="0">Never</option><option value="30">30 seconds</option><option value="60">1 minute</option><option value="120">2 minutes</option><option value="300">5 minutes</option></select></label>
+      <label class="check"><input id="sound" type="checkbox"> Play a soft click when pieces connect</label>
+      <button class="gold">Done</button>
+    </form>
+  </dialog>
+  <dialog id="preview"><div class="dialog-head"><h1 id="preview-title">Reference</h1><button class="close" data-close aria-label="Close">×</button></div><img id="preview-img" alt="Completed puzzle"></dialog>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
